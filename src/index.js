@@ -14,9 +14,9 @@ const { getExpandedNumberFromTags } = require('./lib/utils');
   const removeTags = async tasks => {
     const removeTagsPromises = []
     for (let index = 0; index < tasks.length; index++) {
-      const task = tasks[index]
+      const task_v2 = tasks[index]
       removeTagsPromises.push(
-        ticktickClient.removeTagsByPredicate(task, tag =>
+        ticktickClient.removeTagsByPredicate(task_v2, tag =>
           tag.includes('expand')
         )
       )
@@ -56,9 +56,9 @@ const { getExpandedNumberFromTags } = require('./lib/utils');
         tasksContainingAiPrompt.map(expandDescriptionsForAiPrompt)
       )
 
-      const updatedDescriptions = updates.map((task, index) => ({
-        ...task,
-        content: task.content.replace(/ai{{.*}}/g, aiResponses[index])
+      const updatedDescriptions = updates.map((task_v2, index) => ({
+        ...task_v2,
+        content: task_v2.content.replace(/ai{{.*}}/g, aiResponses[index])
       }))
 
       return ticktickClient.updateTasks(updatedDescriptions)
