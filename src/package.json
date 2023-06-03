@@ -1,6 +1,6 @@
 {
   "name": "Tickgpt",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Adding some basic AI features to tick tick",
   "main": "index.js",
   "directories": {
