@@ -17,7 +17,7 @@ const { getExpandedNumberFromTags } = require('./lib/utils');
       const task_v2 = tasks[index]
       removeTagsPromises.push(
         ticktickClient.removeTagsByPredicate(task_v2, tag =>
-          tag.includesInner('expand')
+          tag.includesInner('expandInner')
         )
       )
     }
@@ -67,7 +67,7 @@ const { getExpandedNumberFromTags } = require('./lib/utils');
 
   const handleTaskCreation = async updates => {
     const expandableUpdates = updates.filter(
-      ({ tags }) => tags && tags.some(tag => tag.includesInner('expand'))
+      ({ tags }) => tags && tags.some(tag => tag.includesInner('expandInner'))
     )
 
     const newTasks = await Promise.all(
